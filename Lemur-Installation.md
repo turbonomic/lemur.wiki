@@ -9,6 +9,7 @@ Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio]
 1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
 
 ## Getting Started
+Looking for the lemurctl instructions for a powerful CLI utility to use along with Lemur? Go [here](https://github.com/turbonomic/lemur/wiki/Lemurctl).
 ### Operator installation
 
 * Clone the repository
@@ -69,4 +70,4 @@ $ kubectl apply -f deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml
 ```
 * Go back to the Lemur UI to see the supply chain for your cluster appear
 
-You are ready to leap!  Next review [Use Cases](https://github.com/turbonomic/lemur/wiki/Lemur-Use-Cases) to get see a demo on how to use Lemur!
+You are ready to leap!  Next review [Use Cases](https://github.com/turbonomic/lemur/wiki/Lemur-Use-Cases) to get see a demo on how to use Lemur! Or set up the [lemurctl](https://github.com/turbonomic/lemur/wiki/Lemurctl) utility. 
