@@ -1,0 +1,1 @@
+There's no place like [home](https://github.com/turbonomic/lemur/wiki) or return to the [Use Case](Lemur Use Cases) overview.
