@@ -40,7 +40,7 @@ This free offering is a bundling of 3 observability tools, plus Turbonomic full-
 <p align="center">
   <img src="https://github.com/evat-pm/images/blob/master/lemur-package-3.png" width="500" height="350">
 </p>
-Ready to experience the visibility?  Let's get [LEAPING!]() 
+Ready to experience the visibility?  Let's get [LEAPING!](https://github.com/turbonomic/lemur/wiki/Lemur-Installation) 
 
 ***
 
