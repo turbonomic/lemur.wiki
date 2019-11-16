@@ -22,7 +22,7 @@ limitations under the License.
 
 ## Overview
 
-**Lemurctl** is a command line utility to access and control Lemur powered by Turbonomic. It offers the capability to view real time entities discovered by Lemur, and the resource consumer and provider relationships between these entities (i.e., the supply chain). Using Lemur, user can easily sort entities of certain type (e.g., applications, or containers) based on their resource consumption. User can also take a top-down approach to examine the metric and resource usage of a specific application and all the other entities along the supply chain of that application to quickly determine the resource bottle neck that may affect the performance of the application.
+**Lemurctl** is a command line utility to access and control [Lemur](https://github.com/turbonomic/lemur/wiki) powered by Turbonomic. It offers the capability to view real time entities discovered by Lemur, and the resource consumer and provider relationships between these entities i.e., the [supply chain](https://github.com/turbonomic/lemur/wiki/Lemur-Use-Cases). Using Lemur, user can easily sort entities of certain type (e.g., applications, or containers) based on their resource consumption. User can also take a top-down approach to examine the metric and resource usage of a specific application and all the other entities along the supply chain of that application to quickly determine the resource bottle neck that may affect the performance of the application.
 
 ## Getting Started
 ### Prerequisites
@@ -100,22 +100,6 @@ App-kube-system/calico-node-85txg/calico-node                                   
 App-kube-system/kube-controller-manager-ip-10-0-0-38.ca-central-1.compute.internal/kube-controller-manager  32.71     0.05      
 App-istio-system/istio-sidecar-injector-7c5d49854d-5nfqv/sidecar-injector-webhook                           30.31     0.01      
 App-turbonomic/kafka-77689b4464-mvkv7/kafka                                                                 25.33     0.74      
-App-kube-system/kube-proxy-mhtsh/kube-proxy                                                                 12.59     0.01      
-App-turbonomic/topology-processor-7747fb5b97-gc2xx/topology-processor                                       11.64     0.85      
-App-kube-system/kube-proxy-hhkfl/kube-proxy                                                                 10.31     0.02      
-App-istio-system/istio-pilot-66795bbf77-njdvg/discovery                                                     10.19     0.02      
-App-cluster-api-system/cluster-api-controller-manager-0/manager                                             9.35      0.01      
-App-turbonomic/auth-7c86754889-qbdmj/auth                                                                   8.72      0.39      
-App-turbonomic/consul-7d8dfc9dc9-vpqzn/consul                                                               8.26      0.01      
-App-turbonomic/prometheus-node-exporter-jxr4n/prometheus-node-exporter                                      7.84      0.01      
-App-turbonomic/ml-datastore-c75fbff7b-jrqgz/ml-datastore                                                    7.79      0.28      
-App-turbonomic/repository-768fbcc754-kcl8b/repository                                                       7.61      0.41      
-App-turbonomic/zookeeper-55769465c8-l496v/zookeeper                                                         7.56      0.07      
-App-kube-system/kube-proxy-27558/kube-proxy                                                                 7.51      0.02      
-App-turbonomic/api-7bf4c9dfb8-284z4/api                                                                     7.41      0.44      
-App-turbonomic/group-74cc4db8d6-wf7x9/group                                                                 7.37      0.39      
-App-istio-system/istio-ingressgateway-cb48c6ffc-lprsc/istio-proxy                                           7.01      0.02      
-App-istio-system/istio-policy-85469bdfbb-jmw77/istio-proxy                                                  6.92      0.02      
 ```
 * Get a list of VMs that belong to a kubernetes cluster sorted by VMEM
 ```
@@ -123,10 +107,6 @@ $ ./lemurctl get vm --sort VMEM
 NAME                                        VCPU (MHz)          VMEM (GB)    
 meng-xl-machinedeployment-78d5dd8785-2gws6  971.53 [21.12%]     5.77 [70.68%]
 meng-xl-machinedeployment-78d5dd8785-8v4ss  364.28 [7.92%]      5.54 [67.85%]
-meng-xl-machinedeployment-78d5dd8785-cvzpr  375.34 [8.16%]      3.84 [47.01%]
-meng-xl-machinedeployment-78d5dd8785-bjgtl  216.55 [4.71%]      3.65 [44.72%]
-meng-xl-machinedeployment-78d5dd8785-2vltq  254.30 [5.53%]      3.12 [38.16%]
-meng-xl-machinedeployment-78d5dd8785-x8brm  304.19 [6.61%]      3.02 [36.95%]
 controlplane-0                              447.38 [9.32%]      2.02 [24.76%]
 ```
 * View the supply chain summary originating from applications
