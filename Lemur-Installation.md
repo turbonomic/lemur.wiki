@@ -16,7 +16,7 @@ Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio]
 $ git clone https://github.com/turbonomic/lemur.git
 ```
 Starting with the kubeturbo-operator project [here](https://github.com/turbonomic/lemur/tree/master/deploy/lemur-operator), create the following resources on your k8s/OCP cluster:
-* Create a namespace "turbo" and scope to that namespace/project
+* Create a namespace "lemur" and scope to that namespace/project
 ```
 $ kubectl create namespace lemur
 $ kubectl config use-context lemur  (oc project lemur)
