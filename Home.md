@@ -22,11 +22,25 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# **Project Lemur: Service Performance and Infrastructure Monitoring with Full Stack Context!** 
+# **Project LEMUR: Observability and Context** 
+
+Developers can use Lemur to understand their microservice applications in the context of the stack, determining whether there are performance issues in application code or architecture, or whether the issue is with the underlying infrastructure.
 
 <p align="center">
   <img src="https://github.com/evat-pm/images/blob/master/LemurNewFull.png" width="150" height="150">
 </p>
+
+### What's Included: Observability + Context
+This free offering is a bundling of 3 observability tools, plus Turbonomic full-stack context. In a single UI, you can analyze your applications within the context of the platforms it runs on.
+
+* Application Metrics via Prometheus/Grafana
+* Service Mesh via Kiali
+* Tracing via Jaeger
+* Full-stack Context is provided by Turbonomic
+<p align="center">
+  <img src="https://github.com/evat-pm/images/blob/master/lemur-package-3.png" width="500" height="350">
+</p>
+Ready to experience the visibility?  Let's get [LEAPING!]() 
 
 ***
 
