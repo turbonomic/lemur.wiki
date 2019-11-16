@@ -16,7 +16,7 @@ Looking for the lemurctl instructions for a powerful CLI utility to use along wi
 ```
 $ git clone https://github.com/turbonomic/lemur.git
 ```
-Starting with the kubeturbo-operator project [here](https://github.com/turbonomic/lemur/tree/master/deploy/lemur-operator), create the following resources on your k8s/OCP cluster:
+Starting with the lemur-operator [here](https://github.com/turbonomic/lemur/tree/master/deploy/lemur-operator), create the following resources on your k8s/OCP cluster:
 * Create a namespace "lemur" and scope to that namespace/project
 ```
 $ kubectl create namespace lemur
@@ -32,7 +32,7 @@ $ kubectl create -f deploy/role_binding.yaml
 ```
 * Setup the CRD
 ```
-$ kubectl create -f deploy/crds/charts_v1alpha1_kubeturbo_crd.yaml
+$ kubectl create -f deploy/crds/charts_v1alpha1_lemur_crd.yaml
 ```
 * Deploy the operator
 ```
@@ -45,11 +45,11 @@ $ kubectl create -f deploy/operator.yaml
 
 * Create the custom resource that will import the container images required for Lemur
 ```
-$ kubectl create -f deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml
+$ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml
 ```
 * When all the pods are running, get the service IP endpoint for Lemur UI
 ```
-$ kubectl get services | grep t8c-istio-ingressgateway
+$ kubectl get svc -n lemur | grep t8c-istio-ingressgateway
 ```
 
 ### Lemur First Launch
@@ -59,7 +59,7 @@ $ kubectl get services | grep t8c-istio-ingressgateway
     * For a temporary key, apply the key [Turbonomic-Engineering-Lemur-3M-100.xml](https://github.com/turbonomic/lemur/blob/master/Turbonomic-Engineering-Lemur-3M-100.xml)
     * Want a permanent key?  Join our [Slack channel](https://docs.google.com/forms/d/e/1FAIpQLSew_o8fUGrWCOMCA8GSQpBrXpTi7VP5IAoBOGWyNvk8XeMpdA/viewform) and use our Slackbot to get one.
 
-Now you are ready to enable data collection that will provide the context
+Now you are ready to enable data collection that will provide the context you need.
 
 ### Enable kubernetes metrics
 Lemur collects metrics using the kubeturbo pod that can be enabled by modifying the operator customer resource yaml.
@@ -68,6 +68,6 @@ Lemur collects metrics using the kubeturbo pod that can be enabled by modifying 
 ```
 $ kubectl apply -f deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml
 ```
-* Go back to the Lemur UI to see the supply chain for your cluster appear
+* Go back to the Lemur UI to see the supply chain for your cluster appear.
 
-You are ready to leap!  Next review [Use Cases](https://github.com/turbonomic/lemur/wiki/Lemur-Use-Cases) to get see a demo on how to use Lemur! Or set up the [lemurctl](https://github.com/turbonomic/lemur/wiki/Lemurctl) utility. 
+You are ready to leap!  Next review [Use Cases](https://github.com/turbonomic/lemur/wiki/Lemur-Use-Cases) to see a demo on how to use Lemur! Then set up the [lemurctl](https://github.com/turbonomic/lemur/wiki/Lemurctl) utility. 
