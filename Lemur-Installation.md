@@ -2,10 +2,10 @@
 
 Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio](https://istio.io).  To get started, the following should be set up in your targeted kubernetes cluster:
 1. **Istio**  
-    1. Install Istio, Kiali, Jaeger by following the steps [here](https://istio.io/docs/setup/install/kubernetes/)
+    1. Install Istio, Kiali, Jaeger by following the steps [here](https://istio.io/docs/setup/getting-started/#download)
     1. Have Istio injected in the services you want to trace
     1. Lemur tested with minimum version Istio 1.3
-1. Save Kiali login details
+1. Save Kiali login details to use when you log into Lemur
 1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
 
 ## Getting Started
@@ -40,7 +40,6 @@ $ kubectl create -f deploy/operator.yaml
 ```
 ### Lemur Install
 * Edit the custom resource file `deploy/crds/charts_v1alpha1_lemur_cr.yaml` with the following values:
-1. kiali admin password
 1. grafana administrator password
 
 * Create the custom resource that will import the container images required for Lemur
@@ -58,6 +57,7 @@ $ kubectl get svc -n lemur | grep t8c-istio-ingressgateway
 * Apply a license key.
     * For a temporary key, apply the key [Turbonomic-Engineering-Lemur-3M-100.xml](https://github.com/turbonomic/lemur/blob/master/Turbonomic-Engineering-Lemur-3M-100.xml)
     * Want a permanent key?  Join our [Slack channel](https://docs.google.com/forms/d/e/1FAIpQLSew_o8fUGrWCOMCA8GSQpBrXpTi7VP5IAoBOGWyNvk8XeMpdA/viewform) and use our Slackbot to get one.
+* Note, when you navigate Lemur, you will be required to enter the Kiali admin credentials, and only needed for the first time.
 
 Now you are ready to enable data collection that will provide the context you need.
 
