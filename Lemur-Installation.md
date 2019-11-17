@@ -20,23 +20,23 @@ Starting with the lemur-operator [here](https://github.com/turbonomic/lemur/tree
 * Create a namespace "lemur" and scope to that namespace/project
 ```
 $ kubectl create namespace lemur
-$ kubectl config use-context lemur  (oc project lemur)
 ```
+When creating the rest of the resources, remember to add the -n lemur option. (If running in OpenShift, you can switch to the project using `oc project lemur`
 * Setup Service Account
 ```
-$ kubectl create -f deploy/service_account.yaml
+$ kubectl create -f deploy/service_account.yaml -n lemur
 ```
 * Setup RBAC
 ```
-$ kubectl create -f deploy/role_binding.yaml
+$ kubectl create -f deploy/cluster_role_binding.yaml -n lemur
 ```
 * Setup the CRD
 ```
-$ kubectl create -f deploy/crds/charts_v1alpha1_lemur_crd.yaml
+$ kubectl create -f deploy/crds/charts_v1alpha1_lemur_crd.yaml -n lemur
 ```
 * Deploy the operator
 ```
-$ kubectl create -f deploy/operator.yaml
+$ kubectl create -f deploy/operator.yaml -n lemur
 ```
 ### Lemur Install
 * Edit the custom resource file `deploy/crds/charts_v1alpha1_lemur_cr.yaml` with the following values:
@@ -44,7 +44,7 @@ $ kubectl create -f deploy/operator.yaml
 
 * Create the custom resource that will import the container images required for Lemur
 ```
-$ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml
+$ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
 ```
 * When all the pods are running, get the service IP endpoint for Lemur UI
 ```
@@ -66,7 +66,7 @@ Lemur collects metrics using the kubeturbo pod that can be enabled by modifying 
 * Edit the deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml for kubeturbo enable true
 * Apply the update
 ```
-$ kubectl apply -f deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml
+$ kubectl apply -f deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml -n lemur
 ```
 * Go back to the Lemur UI to see the supply chain for your cluster appear.
 
