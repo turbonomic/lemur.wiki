@@ -43,8 +43,12 @@ $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 ### Lemur Install
 * Edit the custom resource file `deploy/crds/charts_v1alpha1_lemur_cr.yaml` with the following values:
-1. grafana administrator password
-
+1. grafana administrator password. The default password is set to `admin`.
+```
+  grafana:
+    # Specify the password for grafana here
+    adminPassword: admin
+```
 * Create the custom resource that will import the container images required for Lemur
 ```
 $ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
