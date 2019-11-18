@@ -41,7 +41,7 @@ Ready to experience the visibility? Let's get [LEAPING!](https://github.com/turb
 ***
 
 ##
-Interested in Full Stack CONTROL?  Check out [KubeTurbo!](https://github.com/turbonomic/kubeturbo/wiki) Kubeturbo leverages [Turbonomic's](https://turbonomic.com/) patented analysis engine to provide visibility and control across the entire stack in order to assure the performance of running micro-services in Kubernetes Pods, as well as the efficiency of underlying infrastructure.
+Project Lemur is started by Turbonomic. Interested in Full Stack CONTROL?  Check out [KubeTurbo!](https://github.com/turbonomic/kubeturbo/wiki) Kubeturbo leverages [Turbonomic's](https://turbonomic.com/) patented analysis engine to provide visibility and control across the entire stack in order to assure the performance of running micro-services in Kubernetes Pods, as well as the efficiency of underlying infrastructure.
 <p align="center">
   <img src="https://cloud.githubusercontent.com/assets/4391815/26681386/05b857c4-46ab-11e7-8c71-15a46d886834.png" width="200" height="100">
 </p>
