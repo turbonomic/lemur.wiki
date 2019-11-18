@@ -6,6 +6,7 @@ Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio]
     1. Have Istio injected in the services you want to trace
     1. Lemur tested with minimum version Istio 1.3
 1. Save Kiali login details to use when you log into Lemur
+1. Lemur and Lemurctl will create dynamic PVs using the cluster's default storage class.
 1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
 <p align="center">
   <img src="https://github.com/evat-pm/images/blob/master/LemurNewFull.png" width="150" height="150">
@@ -69,11 +70,19 @@ $ kubectl get svc -n lemur | grep t8c-istio-ingressgateway
 Now you are ready to enable data collection that will provide the context you need.
 
 ### Enable kubernetes metrics
-Lemur collects metrics using the kubeturbo pod that can be enabled by modifying the operator customer resource yaml.
-* Edit the deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml for kubeturbo enable true
+Lemur collects metrics using the kubeturbo pod that can be enabled by modifying the operator custom resource yaml.
+* Edit the deploy/crds/charts_v1alpha1_lemur_cr.yaml for kubeturbo to enable true and supply the lemur administrator password you created.
+```
+kubeturbo:
+   enabled: true
+...
+   restAPIConfig:
+     opsManagerPassword: {your_lemur_password}
+     opsManagerUserName: administrator
+```
 * Apply the update
 ```
-$ kubectl apply -f deploy/crds/charts_v1alpha1_kubeturbo_cr.yaml -n lemur
+$ kubectl apply -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
 ```
 * Go back to the Lemur UI to see the supply chain for your cluster appear.
 
