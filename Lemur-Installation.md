@@ -7,6 +7,9 @@ Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio]
     1. Lemur tested with minimum version Istio 1.3
 1. Save Kiali login details to use when you log into Lemur
 1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
+<p align="center">
+  <img src="https://github.com/evat-pm/images/blob/master/LemurNewFull.png" width="150" height="150">
+</p>
 
 ## Getting Started
 Looking for the lemurctl instructions for a powerful CLI utility to use along with Lemur? Go [here](https://github.com/turbonomic/lemur/wiki/Lemurctl).
