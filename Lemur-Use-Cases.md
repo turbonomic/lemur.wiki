@@ -9,9 +9,9 @@ This [short video](https://www.youtube.com/watch?v=HJSiqh09-OA) demonstrates how
 
 
 ### The Supply Chain
-To leverage Lemur and [Lemurctl](https://github.com/turbonomic/lemur/wiki/Lemurctl), start with the understanding the Supply Chain: the components and relationships.
+To leverage [Lemur](https://github.com/turbonomic/lemur/wiki/Lemur-Installation) and [Lemurctl](https://github.com/turbonomic/lemur/wiki/Lemurctl), start with understanding the Supply Chain: the components and relationships.
 
-* Supply Chain: the representation of the components that make up your services and kubernetes platform.  Each component has a relationship to another that is represented by position and a line connecting components.
+* Supply Chain: representation of the components that make up your services and kubernetes platform.  Each component has a relationship to another that is represented by position in the chain and a line connecting components.
 * Entity: refers to each component in the supply chain, for example a node or a pod.
 * Commodity: refers to the metrics collected for each entity, for example Mem (Memory) or CPU
 
