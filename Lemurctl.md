@@ -74,6 +74,14 @@ Commands:
 Run 'lemurctl COMMAND --help' for more information on a command.
 
 ```
+* `lemurctl` interacts with the InfluxDB service that comes with your Lemur install to retrieve the entity information and build the supply chain. Make sure the InfluxDB service in your Lemur install can be accessed from the host where `lemurctl` is running, and specify the correct `INFLUXDB_SERVER` environment variable in your shell. For example, the following command get the LoadBalancer IP of the InfluxDB service, and export the IP:PORT accordingly:
+```
+$ kubectl -n turbonomic get svc influxdb
+NAME       TYPE           CLUSTER-IP      EXTERNAL-IP                                                                  PORT(S)                         AGE
+influxdb   LoadBalancer   10.110.31.245   a7ffd4d4c068811eabb8c02915a99801-198398107.ca-central-1.elb.amazonaws.com    8086:30558/TCP,8088:30859/TCP   9h
+
+$ export INFLUXDB_SERVER=a7ffd4d4c068811eabb8c02915a99801-198398107.ca-central-1.elb.amazonaws.com:8086
+```
 * Get a list of kubernetes clusters discovered by Lemur
 ```
 $ lemurctl get cluster
@@ -103,7 +111,7 @@ App-turbonomic/kafka-77689b4464-mvkv7/kafka                                     
 ```
 * Get a list of VMs that belong to a kubernetes cluster sorted by VMEM
 ```
-$ ./lemurctl get vm --sort VMEM
+$ lemurctl get vm --sort VMEM
 NAME                                        VCPU (MHz)          VMEM (GB)    
 meng-xl-machinedeployment-78d5dd8785-2gws6  971.53 [21.12%]     5.77 [70.68%]
 meng-xl-machinedeployment-78d5dd8785-8v4ss  364.28 [7.92%]      5.54 [67.85%]
