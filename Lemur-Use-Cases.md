@@ -3,6 +3,11 @@
 ### Watch the Demo Video
 This [short video](https://www.youtube.com/watch?v=HJSiqh09-OA) demonstrates how Lemur integrates open source observability, powered by Grafana, Kiali, and Jaeger, with full-stack context, powered by Turbonomic. Quickly determine, 'is it the **code** or the **node**?'
 
+<p align="center">
+  <img src="https://github.com/evat-pm/images/blob/master/LemurNewFull.png" width="150" height="150">
+</p>
+
+
 ### The Supply Chain
 To leverage Lemur and [Lemurctl](https://github.com/turbonomic/lemur/wiki/Lemurctl), start with the understanding the Supply Chain: the components and relationships.
 
