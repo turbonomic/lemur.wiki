@@ -43,8 +43,8 @@ $ kubectl create -f deploy/crds/charts_v1alpha1_lemur_crd.yaml -n lemur
 $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 ### Lemur Install
-* Edit the custom resource file `deploy/crds/charts_v1alpha1_lemur_cr.yaml` with the following values:
-1. grafana administrator password. The default password is set to `admin`.
+* Edit the custom resource file [deploy/crds/charts_v1alpha1_lemur_cr.yaml](https://github.com/turbonomic/lemur/blob/master/deploy/crds/charts_v1alpha1_lemur_cr.yaml) with the following values:
+    * `grafana` administrator password. The default password is set to `admin`. The username is `admin`.
 ```
   grafana:
     # Specify the password for grafana here
@@ -54,7 +54,7 @@ $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 $ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
 ```
-* When all the pods are running, get the service IP endpoint for Lemur UI
+* When all the pods are running, get the service IP endpoint for Lemur UI. It may take a while for all the pods to become ready depending on the how fast the image can be pulled, and the PV can be provisioned:
 ```
 $ kubectl get svc -n lemur | grep t8c-istio-ingressgateway
 ```
@@ -71,7 +71,7 @@ Now you are ready to enable data collection that will provide the context you ne
 
 ### Enable kubernetes metrics
 Lemur collects metrics using the kubeturbo pod that can be enabled by modifying the operator custom resource yaml.
-* Edit the deploy/crds/charts_v1alpha1_lemur_cr.yaml for kubeturbo to enable true and supply the lemur administrator password you created.
+* Edit the custom resource file [deploy/crds/charts_v1alpha1_lemur_cr.yaml](https://github.com/turbonomic/lemur/blob/master/deploy/crds/charts_v1alpha1_lemur_cr.yaml) for kubeturbo to enable true and supply the lemur administrator password you created.
 ```
 kubeturbo:
    enabled: true
