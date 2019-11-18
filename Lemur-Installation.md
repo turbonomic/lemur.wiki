@@ -20,7 +20,7 @@ Looking for the lemurctl instructions for a powerful CLI utility to use along wi
 ```
 $ git clone https://github.com/turbonomic/lemur.git
 ```
-Starting with the lemur-operator [here](https://github.com/turbonomic/lemur/tree/master/deploy/lemur-operator), create the following resources on your k8s/OCP cluster:
+Starting with the lemur-operator [here](https://github.com/turbonomic/lemur/tree/master/deploy), create the following resources on your k8s/OCP cluster:
 * Create a namespace "lemur" and scope to that namespace/project
 ```
 $ kubectl create namespace lemur
