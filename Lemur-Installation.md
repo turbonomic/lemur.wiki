@@ -54,9 +54,35 @@ $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 $ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
 ```
-* When all the pods are running, get the service IP endpoint for Lemur UI. It may take a while for all the pods to become ready depending on the how fast the image can be pulled, and the PV can be provisioned:
+* Wait for all the pods become ready, and then get the service IP endpoint for Lemur UI
 ```
+$ kubectl -n lemur wait --for=condition=Ready pod --all
+pod/api-5f4f854c8f-7gvc2 condition met
+pod/auth-7cf44485b5-r72qz condition met
+pod/clustermgr-776d66b6bf-w6vz4 condition met
+pod/consul-58d49bb7cf-ht2x2 condition met
+pod/db-7b898dd6f6-7wlk5 condition met
+pod/grafana-86884f777c-t2blx condition met
+pod/group-645cdc5bc7-w9wfb condition met
+pod/influxdb-6f889b969d-k7v8p condition met
+pod/kafka-69946db65-jfqh4 condition met
+pod/kubeturbo-lemur-release-92hoi5t5od5aqlr1sm8v3ineb-76558cd6rl2x9 condition met
+pod/ml-datastore-686df8b467-cgzg9 condition met
+pod/prometheus-alertmanager-867bc49557-s7qs7 condition met
+pod/prometheus-kube-state-metrics-f84f86964-gssc5 condition met
+pod/prometheus-node-exporter-jzfbp condition met
+pod/prometheus-pushgateway-599b8fc64d-6bx6r condition met
+pod/prometheus-server-6dd95df9c7-zplql condition met
+pod/repository-b598fcfc5-rcc49 condition met
+pod/rsyslog-5ff5bbfb6c-7fmfw condition met
+pod/t8c-istio-ingressgateway-f94cbcc69-sdckj condition met
+pod/t8c-operator-6f4479b58c-7cfcc condition met
+pod/topology-processor-d6f97467b-8v48r condition met
+pod/zookeeper-65fd654fb8-mzt7c condition met
+
 $ kubectl get svc -n lemur | grep t8c-istio-ingressgateway
+NAME                            TYPE           CLUSTER-IP       EXTERNAL-IP                                                                  PORT(S)                                                      AGE
+t8c-istio-ingressgateway        LoadBalancer   10.103.105.113   a38d9635d0a4d11eabb8c02915a99801-1983758702.ca-central-1.elb.amazonaws.com   15020:31640/TCP,80:30039/TCP,443:32379/TCP,15443:30168/TCP   16h
 ```
 
 ### Lemur First Launch
