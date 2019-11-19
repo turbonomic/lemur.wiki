@@ -2,9 +2,9 @@
 
 Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio](https://istio.io).  To get started, the following should be set up in your targeted kubernetes cluster:
 1. **Istio**  
-    1. Install Istio, Kiali, Jaeger by following the steps [here](https://istio.io/docs/setup/getting-started/#download)
-    1. Have Istio injected in the services you want to trace
-    1. Lemur tested with minimum version Istio 1.3
+    * Install Istio, Kiali, Jaeger by following the steps [here](https://istio.io/docs/setup/getting-started/#download)
+    * Have Istio injected in the services you want to trace
+    * Lemur tested with Istio **1.3**
 1. Save Kiali login details to use when you log into Lemur
 1. Lemur and Lemurctl will create dynamic PVs using the cluster's default storage class.
 1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
