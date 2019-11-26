@@ -4,9 +4,10 @@ Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio]
 1. **Istio**  
     * Install Istio, Kiali, Jaeger by following the steps [here](https://istio.io/docs/setup/getting-started/#download)
     * Have Istio injected in the services you want to trace
-    * Lemur currently works with Istio **1.3**
+    * Lemur currently works with Istio **1.3** (working on MTLS settings for 1.4)
 1. Save Kiali login details to use when you log into Lemur
 1. Lemur and Lemurctl will create dynamic PVs using the cluster's default storage class.
+    * For clusters running in multiple Cloud AZs, use a storage class that has a volumeBindingMode set to **WaitForFirstConsumer**
 1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
 <p align="center">
   <img src="https://github.com/evat-pm/images/blob/master/LemurNewFull.png" width="150" height="150">
@@ -25,7 +26,7 @@ Starting with the lemur-operator [here](https://github.com/turbonomic/lemur/tree
 ```
 $ kubectl create namespace lemur
 ```
-When creating the rest of the resources, remember to add the -n lemur option. (If running in OpenShift, you can switch to the project using `oc project lemur`
+When creating the rest of the resources, remember to add the -n lemur option. (If running in OpenShift, you can switch to the project using `oc project lemur`)
 * Setup Service Account
 ```
 $ kubectl create -f deploy/service_account.yaml -n lemur
@@ -54,7 +55,7 @@ $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 $ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
 ```
-* Wait for all the pods become ready, and then get the service IP endpoint for Lemur UI
+* Wait for all pods to become ready, and then get the service IP endpoint for Lemur UI
 ```
 $ kubectl -n lemur wait --for=condition=Ready pod --all
 pod/api-5f4f854c8f-7gvc2 condition met
