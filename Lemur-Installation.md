@@ -45,7 +45,7 @@ $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 ### Lemur Install
 * Edit the custom resource file [deploy/crds/charts_v1alpha1_lemur_cr.yaml](https://github.com/turbonomic/lemur/blob/master/deploy/crds/charts_v1alpha1_lemur_cr.yaml) with the following values:
-    * `grafana` administrator password. The default password is set to `admin`. The username is `admin`.
+    * `grafana` administrator password. The default password is set to `admin`. The username is `admin`. NOTE - grafana will require a password change if you leave this to admin; this must be changed.
 ```
   grafana:
     # Specify the password for grafana here
@@ -83,7 +83,7 @@ pod/zookeeper-65fd654fb8-mzt7c condition met
 
 $ kubectl get svc -n lemur | grep t8c-istio-ingressgateway
 NAME                            TYPE           CLUSTER-IP       EXTERNAL-IP                                                                  PORT(S)                                                      AGE
-t8c-istio-ingressgateway        LoadBalancer   10.103.105.113   a38d9635d0a4d11eabb8c02915a99801-1983758702.ca-central-1.elb.amazonaws.com   15020:31640/TCP,80:30039/TCP,443:32379/TCP,15443:30168/TCP   16h
+t8c-istio-ingressgateway        LoadBalancer   10.xxx.xxx.xxx   {identifier}.{region}.elb.amazonaws.com   15020:31640/TCP,80:30039/TCP,443:32379/TCP,15443:30168/TCP   16h
 ```
 
 ### Lemur First Launch
@@ -91,7 +91,7 @@ t8c-istio-ingressgateway        LoadBalancer   10.103.105.113   a38d9635d0a4d11e
 * You will be asked to set a password for the "administrator" user
 * Apply a license key.
     * For a temporary key, apply the key [Turbonomic-Engineering-Lemur-3M-100.xml](https://github.com/turbonomic/lemur/blob/master/Turbonomic-Engineering-Lemur-3M-100.xml)
-    * Want a permanent key?  Join our [Slack channel](https://docs.google.com/forms/d/e/1FAIpQLSew_o8fUGrWCOMCA8GSQpBrXpTi7VP5IAoBOGWyNvk8XeMpdA/viewform) and use our Slackbot to get one.
+    * Want a permanent key?  Join our [Slack channel](https://joinlemur.herokuapp.com/) and use our Slackbot to get one.
 * Note, when you navigate Lemur, you will be required to enter the Kiali admin credentials, and only needed for the first time.
 
 Now you are ready to enable data collection that will provide the context you need.
