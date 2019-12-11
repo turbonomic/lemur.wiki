@@ -19,8 +19,8 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -->
-[![Docker Pulls](https://img.shields.io/docker/pulls/lemurnomic/t8c-operator.svg?maxAge=604800)]
-[![Slack Status](https://joinlemur.herokuapp.com/badge.svg)](https://lemurstack.slack.com)]
+![Docker Pulls](https://img.shields.io/docker/pulls/lemurnomic/t8c-operator.svg?maxAge=604800)
+[![Slack Status](https://joinlemur.herokuapp.com/badge.svg)](https://lemurstack.slack.com)
 [Join Lemur SLACK!](https://joinlemur.herokuapp.com/slackin.js)
 
 
