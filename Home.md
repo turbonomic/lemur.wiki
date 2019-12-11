@@ -21,8 +21,8 @@ limitations under the License.
 -->
 [![Docker Pulls](https://img.shields.io/docker/pulls/lemurnomic/t8c-operator.svg?maxAge=604800)]
 [![Slack Status](https://joinlemur.herokuapp.com/badge.svg)](https://lemurstack.slack.com)]
-[Join Lemurstack](https://joinlemur.herokuapp.com/slackin.js)
-<script async defer src="https://joinlemur.herokuapp.com/slackin.js"></script>
+[Join Lemur SLACK!](https://joinlemur.herokuapp.com/slackin.js)
+
 
 # **Project LEMUR: Observability and Context** 
 
