@@ -19,7 +19,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -->
-
+[![Docker Pulls](https://img.shields.io/docker/pulls/lemurnomic/t8c-operator.svg?maxAge=604800)]
+[![Slack Status](https://joinlemur.herokuapp.com/badge.svg)](https://lemurstack.slack.com)]
+[Join Lemurstack](https://joinlemur.herokuapp.com/slackin.js)
+<script async defer src="https://joinlemur.herokuapp.com/slackin.js"></script>
 
 # **Project LEMUR: Observability and Context** 
 
