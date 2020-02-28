@@ -61,9 +61,11 @@ lemurctl controls Lemur, powered by Turbonomic.
 ...
 
 Options:
-  --influxdb value             specify the endpoint of the InfluxDB server (default: "192.168.1.96:8086") [$INFLUXDB_SERVER]
-  --debug, -d                  enable debug mode [$DEBUG]
+  --kubeconfig value           path to the kubeconfig file to access the Lemur cluster [$KUBECONFIG]
+  --insecure, -k               allow connections to SSL enabled InfluxDB server without certs [$INSECURE_CONNECTION]
   --log-level value, -l value  specify log level (debug, info, warn, error, fatal, panic) (default: "info") [$LOG_LEVEL]
+  --influxdb value             specify the endpoint of the InfluxDB server (deprecated) [$INFLUXDB_SERVER]
+  --debug, -d                  enable debug mode [$DEBUG]
   --help, -h                   show help
   --version, -v                print the version
   
@@ -74,17 +76,13 @@ Commands:
 Run 'lemurctl COMMAND --help' for more information on a command.
 
 ```
-* `lemurctl` interacts with the InfluxDB service that comes with your Lemur install to retrieve the entity information and build the supply chain. Make sure the InfluxDB service in your Lemur install can be accessed from the host where `lemurctl` is running, and specify the correct `INFLUXDB_SERVER` environment variable in your shell. For example, the following command get the LoadBalancer IP of the InfluxDB service, and export the IP:PORT accordingly:
-```
-$ kubectl -n turbonomic get svc influxdb
-NAME       TYPE           CLUSTER-IP      EXTERNAL-IP                                                                  PORT(S)                         AGE
-influxdb   LoadBalancer   10.110.31.245   a7ffd4d4c068811eabb8c02915a99801-198398107.ca-central-1.elb.amazonaws.com    8086:30558/TCP,8088:30859/TCP   9h
+* `lemurctl` interacts with the InfluxDB service that comes with your Lemur install to retrieve the entity information and build the supply chain. The InfluxDB service is automatically discovered from the Kubernetes cluster where your Lemur is deployed. All that is required is to provide the correct `kubeconfig` to your cluster through either command line argument `--kubeconfig=<PATH>` or environment variable `export KUBECONFIG=<PATH>`.
 
-$ export INFLUXDB_SERVER=a7ffd4d4c068811eabb8c02915a99801-198398107.ca-central-1.elb.amazonaws.com:8086
-```
+* The InfluxDB server is SSL enabled through istio ingress gateway. In order to connect to the InfluxDB server without certification, specify `-k` in your command or `export INSECURE_CONNECTION=true` in your environment variable.
+
 * Get a list of kubernetes clusters discovered by Lemur
 ```
-$ lemurctl get cluster
+$ lemurctl -k get cluster
 ID                                      TYPE                     
 6eb24347-92fe-11e9-96bd-005056b8136b    vm                       
 d8eb33cf-f4e5-11e7-9653-005056802f41    vm  
@@ -94,13 +92,13 @@ You can match the ID to a specific kubernetes cluster by running the following c
 $ kubectl -n default get svc kubernetes -o=jsonpath='{.metadata.uid}'
 6eb24347-92fe-11e9-96bd-005056b8136b
 ```
-All the following use cases require a cluster ID to be set either through the `LEMUR_CLUSTER` environment variable, or through the `--cluster` command line option such that entities retrieved only belong to one cluster scope. For example:
+All the following use cases require a cluster ID to be set such that entities retrieved only belong to one cluster scope. Out of box, Lemur only monitors one kubernetes cluster where Lemur itself is running. In this case, the cluster ID is automatically set by `lemurctl`, so there is no need to set the scope additionally. If you add multiple kubernetes target to your Lemur install, make sure to set the `LEMUR_CLUSTER` environment variable, or add `--cluster` to your command line options to indicate which cluster you want `lemurctl` to point at. For example:
 ```
 $ export LEMUR_CLUSTER=6eb24347-92fe-11e9-96bd-005056b8136b
 ```
 * Get a list of applications that belong to a kubernetes cluster sorted by VCPU
 ```
-$ lemurctl get app
+$ lemurctl -k get app
 NAME                                                                                                        VCPU (MHz)VMEM (GB) 
 App-istio-system/istio-galley-664b9468d6-kmx6n/galley                                                       52.86     0.02      
 App-istio-system/prometheus-776fdf7479-4c6mw/prometheus                                                     51.55     0.58      
@@ -111,7 +109,7 @@ App-turbonomic/kafka-77689b4464-mvkv7/kafka                                     
 ```
 * Get a list of VMs that belong to a kubernetes cluster sorted by VMEM
 ```
-$ lemurctl get vm --sort VMEM
+$ lemurctl -k get vm --sort VMEM
 NAME                                        VCPU (MHz)          VMEM (GB)    
 meng-xl-machinedeployment-78d5dd8785-2gws6  971.53 [21.12%]     5.77 [70.68%]
 meng-xl-machinedeployment-78d5dd8785-8v4ss  364.28 [7.92%]      5.54 [67.85%]
@@ -119,7 +117,7 @@ controlplane-0                              447.38 [9.32%]      2.02 [24.76%]
 ```
 * View the supply chain summary originating from applications
 ```
-$ lemurctl get app --supply-chain
+$ lemurctl -k get app --supply-chain
 TYPE                     COUNT                    PROVIDERS                     CONSUMERS                     
 APPLICATION              45                       CONTAINER                                                   
 CONTAINER                45                       CONTAINER_POD                 APPLICATION                   
@@ -130,7 +128,7 @@ STORAGE_TIER             1                                                      
 ```
 * View the supply chain starting from an application
 ```
-$ lemurctl get app App-istio-system/prometheus-776fdf7479-4c6mw/prometheus --supply-chain
+$ lemurctl -k get app App-istio-system/prometheus-776fdf7479-4c6mw/prometheus --supply-chain
 TYPE                     COUNT                    PROVIDERS                     CONSUMERS                     
 APPLICATION              1                        CONTAINER                                                   
 NAME                                              VCPU (MHz)                    VMEM (GB)                     
@@ -163,7 +161,6 @@ GP2
 
 ```
 ## Coming Soon
-* The ability to auto-discover influxdb service without user having to manually provide the information
 * The ability to manage (list/add/remove) targets
 * The ability to execute actions
 * The ability to show a meaningful display name of a cluster
