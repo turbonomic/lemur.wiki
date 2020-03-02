@@ -1,20 +1,39 @@
 ## Prerequisites to run Lemur
 
 Lemur extracts information from [kubernetes](https://kubernetes.io), and [Istio](https://istio.io).  To get started, the following should be set up in your targeted kubernetes cluster:
-1. **Istio**  
-    * Install Istio, Kiali, Jaeger by following the steps [here](https://istio.io/docs/setup/getting-started/#download)
-    * Have Istio injected in the services you want to trace
-    * Lemur currently works with Istio **1.3** (working on MTLS settings for 1.4)
-1. Save Kiali login details to use when you log into Lemur
-1. Lemur and Lemurctl will create dynamic PVs using the cluster's default storage class.
-    * For clusters running in multiple Cloud AZs, use a storage class that has a volumeBindingMode set to **WaitForFirstConsumer**
-1. Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
+
+* Install `Istio`, `Kiali` and `Jaeger` by following the steps [here](https://istio.io/docs/setup/getting-started/#download). Lemur currently works with Istio **1.4**. 
+
+For example:
+
+To deploy `Istio` using `istioctl` with default profile, together with `Kiali` and `Jaeger`:
+```
+istioctl manifest apply --set values.tracing.enabled=true --set values.kiali.enabled=true
+```
+
+To deploy [MTLS](https://istio.io/docs/tasks/security/authentication/) enabled `Istio` using `istioctl` with default profile, together with `Kiali` and `Jaeger`:
+```
+istioctl manifest apply --set values.global.mtls.enabled=true --set values.global.controlPlaneSecurityEnabled=true --set values.tracing.enabled=true --set values.kiali.enabled=true
+```
+
+* Have `Istio` sidecar [injected](https://istio.io/docs/setup/additional-setup/sidecar-injection/) in the services you want to trace.
+
+* Save `Kiali` login details to use when you log into `Lemur`.
+
+For example, the following command is a simple way to create a secret for `Kiali` whose username is **admin**, and password is **admin**:
+```
+kubectl create secret generic kiali -n istio-system --from-literal=username=admin --from-literal=passphrase=admin
+```
+* `Lemur` will create dynamic PVs using the cluster's default storage class. For clusters running in multiple Cloud AZs, use a storage class that has a `volumeBindingMode` set to **WaitForFirstConsumer**.
+
+* Your k8s cluster has internet access to Docker Hub, and you have cluster admin access.
+
 <p align="center">
   <img src="https://github.com/evat-pm/images/blob/master/LemurNewFull.png" width="150" height="150">
 </p>
 
 ## Getting Started
-Looking for the lemurctl instructions for a powerful CLI utility to use along with Lemur? Go [here](https://github.com/turbonomic/lemur/wiki/Lemurctl).
+Looking for the `lemurctl` instructions for a powerful CLI utility to use along with `Lemur`? Go [here](https://github.com/turbonomic/lemur/wiki/Lemurctl).
 ### Operator installation
 
 * Clone the repository
@@ -22,7 +41,7 @@ Looking for the lemurctl instructions for a powerful CLI utility to use along wi
 $ git clone https://github.com/turbonomic/lemur.git
 ```
 Starting with the lemur-operator [here](https://github.com/turbonomic/lemur/tree/master/deploy), create the following resources on your k8s/OCP cluster:
-* Create a namespace "lemur" and scope to that namespace/project
+* Create a namespace `lemur` and scope to that namespace/project
 ```
 $ kubectl create namespace lemur
 ```
@@ -33,7 +52,7 @@ $ kubectl create -f deploy/service_account.yaml -n lemur
 ```
 * Setup RBAC
 ```
-$ kubectl create -f deploy/cluster_role_binding.yaml -n lemur
+$ kubectl create -f deploy/cluster_role_binding.yaml
 ```
 * Setup the CRD
 ```
@@ -51,6 +70,31 @@ $ kubectl create -f deploy/operator.yaml -n lemur
     # Specify the password for grafana here
     adminPassword: admin
 ```
+* **Important**. If your `Istio` installation is **NOT** enabled with MTLS, make sure to edit the custom resource file [deploy/crds/charts_v1alpha1_lemur_cr.yaml](https://github.com/turbonomic/lemur/blob/master/deploy/crds/charts_v1alpha1_lemur_cr.yaml) to disable `mtls` for `Lemur` istio ingress:
+```
+   # Istio ingress configuration
+   istioingress:
+     enabled: true
++    mtls: false
+     routes:
+       - match:
+           - uri:
+```
+
+* If your `Istio` installation is enabled with MTLS, in order to access `Lemur`, you have two options:
+    * Inject sidecars to all pods in the `lemur` namespace, or
+    * Disable TLS for `Lemur` by applying the following destination rule:
+```
+kubectl -n lemur create -f deploy/destination_rule_lemur.yaml
+```
+
+* Similarly, If your `Istio` installation is enabled with MTLS, in order to access `Jaeger` and `Kiali` service, you have two options:
+    * Inject sidecars to `Jaeger` and `Kiali`, or
+    * Disable TLS for `Jaeger` and `Kiali` by applying the following destination rules:
+```
+kubectl -n lemur create -f deploy/destination_rule_lemur.yaml
+```
+
 * Create the custom resource that will import the container images required for Lemur
 ```
 $ kubectl create -f deploy/crds/charts_v1alpha1_lemur_cr.yaml -n lemur
