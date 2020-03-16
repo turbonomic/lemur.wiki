@@ -64,31 +64,20 @@ $ kubectl create -f deploy/operator.yaml -n lemur
 ```
 ### Lemur Install
 * Edit the custom resource file [deploy/crds/charts_v1alpha1_lemur_cr.yaml](https://github.com/turbonomic/lemur/blob/master/deploy/crds/charts_v1alpha1_lemur_cr.yaml) with the following values:
-    * `grafana` administrator password. The default password is set to `admin`. The username is `admin`. NOTE - grafana will require a password change if you leave this to admin; this must be changed.
+    * `grafana` administrator password. The default password is set to `admin`. The username is `admin`. NOTE - grafana will require a password change if you leave this to admin; this **must** be changed.
 ```
   grafana:
     # Specify the password for grafana here
     adminPassword: admin
 ```
-* **Important**. If your `Istio` installation is **NOT** enabled with MTLS, make sure to edit the custom resource file [deploy/crds/charts_v1alpha1_lemur_cr.yaml](https://github.com/turbonomic/lemur/blob/master/deploy/crds/charts_v1alpha1_lemur_cr.yaml) to disable `mtls` for `Lemur` istio ingress:
-```
-   # Istio ingress configuration
-   istioingress:
-     enabled: true
-+    mtls: false
-     routes:
-       - match:
-           - uri:
-```
-
-* If your `Istio` installation is enabled with MTLS, in order to access `Lemur`, you have two options:
+* If your `Istio` installation is enabled with MTLS, and your Istio Meshpolicy is not `PERMISSIVE`, in order to access `Lemur`, you have two options:
     * Inject sidecars to all pods in the `lemur` namespace, or
     * Disable TLS for `Lemur` by applying the following destination rule:
 ```
 kubectl -n lemur create -f deploy/destination_rule_lemur.yaml
 ```
 
-* Similarly, If your `Istio` installation is enabled with MTLS, in order to access `Jaeger` and `Kiali` service, you have two options:
+* Similarly, If your `Istio` installation is enabled with MTLS, and your Istio Meshpolicy is not `PERMISSIVE`, in order to access `Jaeger` and `Kiali` service, you have two options:
     * Inject sidecars to `Jaeger` and `Kiali`, or
     * Disable TLS for `Jaeger` and `Kiali` by applying the following destination rules:
 ```
