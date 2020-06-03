@@ -124,8 +124,16 @@ t8c-istio-ingressgateway        LoadBalancer   10.xxx.xxx.xxx   {identifier}.{re
 * You will be asked to set a password for the "administrator" user
 * Apply a license key.
     * For a temporary key, apply the key [Turbonomic-Engineering-Lemur-6M-100.xml](https://github.com/turbonomic/lemur/blob/master/Turbonomic-Engineering-Lemur-6M-100.xml)
-    * Want a permanent key?  Join our [Slack channel](https://joinlemur.herokuapp.com/) and use our Slackbot to get one.
+    * Want a permanent key?  Join our [Slack channel](https://docs.google.com/forms/d/1N6BSlpDdsB5VT9FnEAC7SyTzAosPbhI_3ssdKVfAQ5U/viewform?edit_requested=true) and use our Slackbot to get one.
 * Note, when you navigate Lemur, you will be required to enter the Kiali admin credentials, and only needed for the first time.
+
+
+
+
+
+
+
+
 
 Now you are ready to enable data collection that will provide the context you need.
 
