@@ -123,7 +123,7 @@ t8c-istio-ingressgateway        LoadBalancer   10.xxx.xxx.xxx   {identifier}.{re
 * Copy the IP address into a browser window, using HTTPS
 * You will be asked to set a password for the "administrator" user
 * Apply a license key.
-    * For a temporary key, apply the key [Turbonomic-Engineering-Lemur-3M-100.xml](https://github.com/turbonomic/lemur/blob/master/Turbonomic-Engineering-Lemur-3M-100.xml)
+    * For a temporary key, apply the key [Turbonomic-Engineering-Lemur-3M-100.xml](https://github.com/turbonomic/lemur/blob/master/Turbonomic-Engineering-Lemur-6M-100.xml)
     * Want a permanent key?  Join our [Slack channel](https://joinlemur.herokuapp.com/) and use our Slackbot to get one.
 * Note, when you navigate Lemur, you will be required to enter the Kiali admin credentials, and only needed for the first time.
 
